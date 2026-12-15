@@ -82,6 +82,7 @@ src/
 ├── app/                    # Next.js App Router pages
 │   ├── page.tsx           # Landing page
 │   ├── layout.tsx         # Root layout + providers
+│   ├── blog/              # Blog index + release reviews
 │   └── dashboard/         # Protected dashboard routes
 │       ├── layout.tsx     # Shell (sidebar + header)
 │       ├── page.tsx       # Overview
@@ -94,9 +95,11 @@ src/
 ├── components/
 │   ├── ui/                # shadcn/ui primitives (20+)
 │   ├── shell/             # Sidebar, Header, CommandPalette
+│   ├── blog/              # Post body, cards, TOC, reading progress
 │   └── landing/           # ConsolePreview demo
 ├── lib/
 │   ├── auth/rbac.ts       # Role/permission system
+│   ├── blog.ts            # Typed blog content + helpers
 │   ├── crypto.ts          # AES-256-GCM encrypt/decrypt
 │   ├── db/                # Drizzle schema + client
 │   └── actions/           # Server Actions (mutations)

@@ -5,6 +5,8 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ConsolePreview } from "@/components/landing/console-preview";
+import { SiteNav } from "@/components/site-nav";
+import { SiteFooter } from "@/components/site-footer";
 import {
   Shield,
   Key,
@@ -14,15 +16,11 @@ import {
   Activity,
   Settings,
   Zap,
-  Globe,
-  Lock,
-  Terminal,
   ArrowRight,
   Check,
   Copy,
   CheckCircle,
   ExternalLink,
-  GitBranch,
 } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
@@ -123,33 +121,7 @@ export default function LandingPage() {
   return (
     <TooltipProvider>
       <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
-      {/* Sticky Navigation */}
-      <nav className="sticky top-0 z-50 w-full border-b border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-sm">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex h-16 items-center justify-between">
-            <Link href="/" className="flex items-center gap-2 font-bold text-xl text-zinc-900 dark:text-white">
-              <span className="text-primary">Axiom</span>
-            </Link>
-            <div className="hidden md:flex items-center gap-6">
-              <Link href="#features" className="text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">
-                Features
-              </Link>
-              <Link href="#pricing" className="text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">
-                Pricing
-              </Link>
-              <Link href="#docs" className="text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">
-                Docs
-              </Link>
-              <Button variant="ghost" asChild>
-                <Link href="/dashboard">Dashboard</Link>
-              </Button>
-              <Button asChild>
-                <Link href="/dashboard">Get Started</Link>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </nav>
+      <SiteNav />
 
       {/* Hero Section */}
       <section className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-32">
@@ -242,12 +214,12 @@ export default function LandingPage() {
                   { angle: 90, label: "Team & RBAC", icon: Users },
                   { angle: 150, label: "Activity Audit", icon: Activity },
                   { angle: 210, label: "Settings/KMS", icon: Settings },
-                ].map((node, i) => {
+                ].map((node) => {
                   const rad = (node.angle * Math.PI) / 180;
                   const x = 200 + 140 * Math.cos(rad);
                   const y = 200 + 140 * Math.sin(rad);
                   return (
-                    <g key={i}>
+                    <g key={node.label}>
                       <line
                         x1={200 + 60 * Math.cos(rad)}
                         y1={200 + 60 * Math.sin(rad)}
@@ -276,7 +248,7 @@ export default function LandingPage() {
 
           {/* Feature cards around diagram */}
           <div className="grid md:grid-cols-3 gap-6 mt-16">
-            {features.map((feature, i) => (
+            {features.map((feature) => (
               <Card key={feature.title} className="bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
                 <CardContent className="pt-6">
                   <div className="flex items-center gap-3 mb-3">
@@ -374,61 +346,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
-            <div>
-              <Link href="/" className="font-bold text-xl text-zinc-900 dark:text-white">
-                <span className="text-primary">Axiom</span>
-              </Link>
-              <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400 max-w-xs">
-                Secrets management built for the AI era. Zero-trust encryption, agent harnesses, and environment sync.
-              </p>
-            </div>
-            <div>
-              <h4 className="font-semibold mb-4">Product</h4>
-              <ul className="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
-                <li><Link href="#features" className="hover:text-primary">Features</Link></li>
-                <li><Link href="#pricing" className="hover:text-primary">Pricing</Link></li>
-                <li><Link href="#docs" className="hover:text-primary">Documentation</Link></li>
-                <li><Link href="/dashboard" className="hover:text-primary">Dashboard</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-semibold mb-4">Company</h4>
-              <ul className="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
-                <li><Link href="#" className="hover:text-primary">About</Link></li>
-                <li><Link href="#" className="hover:text-primary">Blog</Link></li>
-                <li><Link href="#" className="hover:text-primary">Careers</Link></li>
-                <li><Link href="#" className="hover:text-primary">Contact</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-semibold mb-4">Legal</h4>
-              <ul className="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
-                <li><Link href="#" className="hover:text-primary">Privacy</Link></li>
-                <li><Link href="#" className="hover:text-primary">Terms</Link></li>
-                <li><Link href="#" className="hover:text-primary">Security</Link></li>
-                <li><Link href="#" className="hover:text-primary">Cookies</Link></li>
-              </ul>
-            </div>
-          </div>
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t border-zinc-200 dark:border-zinc-800">
-            <p className="text-sm text-zinc-500 dark:text-zinc-500">
-              © 2024 Axiom. All rights reserved.
-            </p>
-            <div className="flex items-center gap-4">
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-primary">
-                <GitBranch className="h-5 w-5" />
-              </a>
-              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-primary">
-                <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
     </TooltipProvider>
   );

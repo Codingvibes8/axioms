@@ -65,12 +65,17 @@ export function ConsolePreview() {
     
     let i = 0;
     const interval = setInterval(() => {
-      if (i < extraLines.length) {
-        setTerminalLines((prev) => [...prev, extraLines[i]]);
-        i++;
-      } else {
+      if (i >= extraLines.length) {
         clearInterval(interval);
+        return;
       }
+
+      // Read the value before advancing the index. The state updater may run
+      // later (during render), so reading `extraLines[i]` inside it can pick
+      // up an out-of-range index and append `undefined`.
+      const nextLine = extraLines[i];
+      i += 1;
+      setTerminalLines((prev) => [...prev, nextLine]);
     }, 150);
 
     return () => clearInterval(interval);
@@ -185,19 +190,22 @@ export function ConsolePreview() {
                 </span>
               </div>
               <div className="font-mono text-xs text-zinc-300 leading-relaxed">
-                {terminalLines.map((line, i) => (
-                  <div key={i} className={cn(
-                    "transition-opacity duration-300",
-                    line.startsWith("[✓]") && "text-green-400",
-                    line.startsWith("[▶]") && "text-blue-400",
-                    line.startsWith("[◀]") && "text-yellow-400",
-                    line.includes("✓") && "text-green-400",
-                    line.includes("ℹ") && "text-blue-400",
-                    line === "" && "h-2"
-                  )}>
-                    {line}
-                  </div>
-                ))}
+                {terminalLines.map((line, i) => {
+                  const text = typeof line === "string" ? line : "";
+                  return (
+                    <div key={i} className={cn(
+                      "transition-opacity duration-300",
+                      text.startsWith("[✓]") && "text-green-400",
+                      text.startsWith("[▶]") && "text-blue-400",
+                      text.startsWith("[◀]") && "text-yellow-400",
+                      text.includes("✓") && "text-green-400",
+                      text.includes("ℹ") && "text-blue-400",
+                      text === "" && "h-2"
+                    )}>
+                      {text}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>

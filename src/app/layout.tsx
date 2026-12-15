@@ -14,7 +14,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Axiom - Secrets Management for AI Agents",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  title: {
+    default: "Axiom - Secrets Management for AI Agents",
+    template: "%s | Axiom",
+  },
   description: "Zero-trust secrets management with AI agent harness, environment diff sync, and KMS",
 };
 

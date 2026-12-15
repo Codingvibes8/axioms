@@ -154,22 +154,38 @@ export default function AgentsPage() {
 
   // Simulate terminal output
   useEffect(() => {
-    let i = 0;
-    const interval = setInterval(() => {
-      if (i < terminalOutput.length) {
-        setTerminalLines(prev => [...prev, terminalOutput[i]]);
-        i++;
-      } else {
-        clearInterval(interval);
-        // Restart after delay
-        setTimeout(() => {
-          setTerminalLines([]);
-          i = 0;
-        }, 5000);
-      }
-    }, 150);
+    let cancelled = false;
+    let lineIndex = 0;
+    let timeout: ReturnType<typeof setTimeout>;
 
-    return () => clearInterval(interval);
+    const tick = () => {
+      if (cancelled) return;
+
+      if (lineIndex < terminalOutput.length) {
+        // Capture the line before advancing the index so a deferred state
+        // updater can never read past the end of the array.
+        const nextLine = terminalOutput[lineIndex];
+        lineIndex += 1;
+        setTerminalLines((prev) => [...prev, nextLine]);
+        timeout = setTimeout(tick, 150);
+        return;
+      }
+
+      // Restart the simulation after a short pause.
+      timeout = setTimeout(() => {
+        if (cancelled) return;
+        lineIndex = 0;
+        setTerminalLines([]);
+        tick();
+      }, 5000);
+    };
+
+    timeout = setTimeout(tick, 150);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timeout);
+    };
   }, []);
 
   const copyToClipboard = (text: string, key: string) => {
@@ -456,19 +472,22 @@ export default function AgentsPage() {
         </CardHeader>
         <CardContent>
           <div className="font-mono text-xs text-zinc-300 bg-zinc-950 rounded-lg p-4 max-h-64 overflow-y-auto">
-            {terminalLines.map((line, i) => (
-              <div key={i} className={cn(
-                "transition-opacity duration-300",
-                line.startsWith("[✓]") && "text-green-400",
-                line.startsWith("[▶]") && "text-blue-400",
-                line.startsWith("[◀]") && "text-yellow-400",
-                line.includes("✓") && "text-green-400",
-                line.includes("ℹ") && "text-blue-400",
-                line === "" && "h-3"
-              )}>
-                {line}
-              </div>
-            ))}
+            {terminalLines.map((line, i) => {
+              const text = typeof line === "string" ? line : "";
+              return (
+                <div key={i} className={cn(
+                  "transition-opacity duration-300",
+                  text.startsWith("[✓]") && "text-green-400",
+                  text.startsWith("[▶]") && "text-blue-400",
+                  text.startsWith("[◀]") && "text-yellow-400",
+                  text.includes("✓") && "text-green-400",
+                  text.includes("ℹ") && "text-blue-400",
+                  text === "" && "h-3"
+                )}>
+                  {text}
+                </div>
+              );
+            })}
             {terminalLines.length === 0 && (
               <div className="text-zinc-500 text-center py-8">
                 <Terminal className="h-8 w-8 mx-auto mb-2 opacity-50" />
