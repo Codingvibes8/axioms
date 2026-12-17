@@ -49,10 +49,13 @@ export function SiteNav() {
               );
             })}
             <Button variant="ghost" asChild>
+              <Link href="/sign-in">Sign in</Link>
+            </Button>
+            <Button variant="outline" asChild>
               <Link href="/dashboard">Dashboard</Link>
             </Button>
             <Button asChild>
-              <Link href="/dashboard">Get Started</Link>
+              <Link href="/sign-up">Get Started</Link>
             </Button>
           </div>
 
@@ -85,10 +88,13 @@ export function SiteNav() {
           </div>
           <div className="mt-3 grid grid-cols-2 gap-2 border-t border-zinc-200 pt-3 dark:border-zinc-800">
             <Button variant="outline" asChild>
+              <Link href="/sign-in">Sign in</Link>
+            </Button>
+            <Button variant="outline" asChild>
               <Link href="/dashboard">Dashboard</Link>
             </Button>
             <Button asChild>
-              <Link href="/dashboard">Get Started</Link>
+              <Link href="/sign-up">Get Started</Link>
             </Button>
           </div>
         </div>

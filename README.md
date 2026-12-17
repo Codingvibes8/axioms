@@ -28,11 +28,18 @@ Open http://localhost:3000 (or 3001 if 3000 is in use).
 | Variable | Required | Description |
 |----------|----------|-------------|
 | `DATABASE_URL` | Yes | Neon PostgreSQL connection string |
-| `CLERK_PUBLISHABLE_KEY` | Yes | Clerk publishable key |
 | `CLERK_SECRET_KEY` | Yes | Clerk secret key |
-| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Yes | Same as above for client |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Yes | Clerk publishable key (`pk_test_...` or `pk_live_...`) |
+| `NEXT_PUBLIC_CLERK_SIGN_IN_URL` | No | Sign-in route (default: `/sign-in`) |
+| `NEXT_PUBLIC_CLERK_SIGN_UP_URL` | No | Sign-up route (default: `/sign-up`) |
+| `NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL` | No | Post sign-in destination (default: `/dashboard`) |
+| `NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL` | No | Post sign-up destination (default: `/dashboard`) |
 | `ENCRYPTION_SECRET_KEY` | Yes | 32+ byte base64 key for AES-256-GCM |
 | `NEXT_PUBLIC_APP_URL` | No | App URL for Clerk redirects (default: http://localhost:3000) |
+
+The app provides Clerk-hosted sign-in and sign-up pages at `/sign-in` and
+`/sign-up`. The landing page keeps its marketing and blog routes public; other
+application routes require an authenticated Clerk session.
 
 ## Database
 
